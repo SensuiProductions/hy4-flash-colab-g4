@@ -1,5 +1,7 @@
 # hy4-flash-colab-g4
 
+by [@hudiniiii](https://x.com/hudiniiii)
+
 在单张 Google Colab G4（`RTX PRO 6000 Blackwell Server Edition`，`97,887 MiB` VRAM，`176 GiB` DDR5 RAM）上源码编译并运行 Tencent Hy4-Flash 的部署脚本与 `llama.cpp` 补丁集。
 
 服务端基于固定提交的 `llama.cpp`（`2cbca389f`）编译为单个 `llama-server` 二进制（静态链接 `ggml`/`llama`），不依赖容器或 Python 推理框架：加载清洁 `SPARK-4Bit` 主权重、外置 5 层 `DFly` 投机草稿（`K=7`，原生 FP16 FlashAttention）与 CPU 视觉投影器，通过显存 + 锁页 DDR5 分层 KV 支持 `8 × 256K` 并发上下文，并在同一 `:8000` 端口同时提供 OpenAI Chat Completions、OpenAI Responses 与 Anthropic Messages 三套接口。
